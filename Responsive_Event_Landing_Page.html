@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Meetup 2026</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    @keyframes bounceTag {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+    header {
+      background-color: #1e293b;
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      background-color: #2563eb;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      margin-bottom: 15px;
+      animation: bounceTag 2.5s infinite;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 550px;
+      margin: 0 auto 24px auto;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #facc15;
+      color: #1e293b;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn:hover {
+      background-color: #fde047;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .box {
+      flex: 1 1 200px;
+      background-color: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .box h3 {
+      margin-bottom: 8px;
+      color: #2563eb;
+    }
+
+    .speakers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) rotate(1deg);
+    }
+
+    .photo {
+      width: 70px;
+      height: 70px;
+      background-color: #38bdf8;
+      color: #1e293b;
+      font-weight: bold;
+      font-size: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px auto;
+    }
+
+    .schedule {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 15px;
+      background-color: white;
+      padding: 15px 20px;
+      border-left: 4px solid #2563eb;
+      border-radius: 6px;
+    }
+
+    .time {
+      font-weight: bold;
+      color: #2563eb;
+    }
+
+    form {
+      max-width: 450px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 25px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+    }
+
+    form .btn {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    #msg {
+      margin-top: 12px;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    footer a {
+      color: #38bdf8;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 26px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Tech Meetup 2026</div>
+    <nav>
+      <a href="#highlights">Highlights</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#register">Register</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="tag">Dec 2026 • Beginners Welcome</div>
+    <h1>Learn Web Development Together</h1>
+    <p>A simple, friendly meetup to practice HTML, CSS, and project building with fellow learners.</p>
+    <a href="#register" class="btn">Join Now</a>
+  </div>
+
+  <section id="highlights">
+    <h2>Event Highlights</h2>
+    <div class="highlights">
+      <div class="box">
+        <h3>Easy Lessons</h3>
+        <p>Step-by-step explanations made for beginners.</p>
+      </div>
+      <div class="box">
+        <h3>Practice Time</h3>
+        <p>Write real code and test layouts live.</p>
+      </div>
+      <div class="box">
+        <h3>Friendly Group</h3>
+        <p>Ask questions without any hesitation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="speakers">
+    <h2>Speakers</h2>
+    <div class="speakers">
+      <div class="card">
+        <div class="photo">MK</div>
+        <h3>Madhina Banu</h3>
+        <p>Major Co-Mentor</p>
+      </div>
+      <div class="card">
+        <div class="photo">AR</div>
+        <h3>Ramya Sankar</h3>
+        <p>Weekend Mentor</p>
+      </div>
+      <div class="card">
+        <div class="photo">SP</div>
+        <h3>Vijayanand</h3>
+        <p>Coding Mentor</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <h2>Schedule</h2>
+    <div class="schedule">
+      <div class="row">
+        <div class="time">10:00 AM</div>
+        <div>Welcome &amp; Introduction</div>
+      </div>
+      <div class="row">
+        <div class="time">11:00 AM</div>
+        <div>Flexbox &amp; CSS Grid Basics</div>
+      </div>
+      <div class="row">
+        <div class="time">02:00 PM</div>
+        <div>Building a Responsive Page</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="register">
+    <h2>Register</h2>
+    <form id="signupForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" required placeholder="Type your name" />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required placeholder="you@example.com" />
+
+      <label for="level">Experience Level</label>
+      <select id="level" required>
+        <option value="">Choose one</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+      </select>
+
+      <button type="submit" class="btn">Submit</button>
+      <p id="msg"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>Contact: contact@techmeetup2026.org</p>
+    <p>
+      <a href="#">GitHub</a> |
+      <a href="#">LinkedIn</a> |
+      <a href="#">Instagram</a>
+    </p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("signupForm");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const userName = document.getElementById("name").value;
+      msg.textContent = "Thank you, " + userName + "! Your registration is noted.";
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
